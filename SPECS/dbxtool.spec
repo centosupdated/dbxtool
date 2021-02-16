@@ -1,6 +1,6 @@
 Name:           dbxtool
 Version:        8
-Release:        5%{?dist}
+Release:        5%{?dist}.2
 Summary:        Secure Boot DBX updater
 License:        GPLv2
 URL:            https://github.com/vathpela/dbxtool
@@ -14,6 +14,7 @@ Source0:        https://github.com/vathpela/dbxtool/releases/download/dbxtool-%{
 Patch0000:      %{name}-8-ccldflags.patch
 Patch0001:      0001-don-t-use-f-in-dbxtool.service.patch
 Patch0002:      0002-Make-quiet-exit-on-missing-PK-KEK-not-return-error-s.patch
+Patch0003:      0003-fix-relop-in-esl_iter_next.patch
 
 %description
 This package contains DBX updates for UEFI Secure Boot.
@@ -55,6 +56,15 @@ rm -f %{buildroot}/%{_docdir}/%{name}/COPYING
 %{_unitdir}/dbxtool.service
 
 %changelog
+* Wed Jan 20 2021 Jan Hlavac <jhlavac@redhat.com> - 8-5.el8_3.2
+- Enable manual gating
+  Related: rhbz#1681753
+  Related: rhbz#1912474
+
+* Fri Jan 15 2021 Javier Martinez Canillas <javierm@redhat.com> - 8-5.el8_3.1
+- Fix 'EFI Signature List is malformed' error (lersek)
+  Resolves: rhbz#1912474
+
 * Thu Apr 12 2018 Petr Šabata <contyk@redhat.com> - 8-5
 - Fix build flags injection (rhbz#1548123)
 
